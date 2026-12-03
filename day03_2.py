@@ -8,6 +8,8 @@ for y in range(len(lines)):
         if lines[y][x] == '#':
             trees.append((x, y))
 
+tree_set = set(trees)
+
 square_count = 0
 
 for tree_index_1, tree_1 in enumerate(trees):
@@ -21,7 +23,7 @@ for tree_index_1, tree_1 in enumerate(trees):
         tree_3 = (tx_1 - d_y, ty_1 + d_x)
         tree_4 = (tx_2 - d_y, ty_2 + d_x)
 
-        if tree_3 in trees and tree_4 in trees:
+        if tree_3 in tree_set and tree_4 in tree_set:
             square_count += 1
 
 print(square_count // 2)
